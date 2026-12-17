@@ -302,7 +302,7 @@ impl Plugin for WasmPlugin {
         self.call_hook::<_, Vec<ActionReply>>("rc_message_actions", &input)
             .unwrap_or_default()
             .into_iter()
-            .map(|a| MessageAction { id: self.intern_action_id(&a.id), label: a.label, danger: a.danger })
+            .map(|a| MessageAction { id: self.intern_action_id(&a.id), label: a.label, danger: a.danger, hover_bar: None })
             .collect()
     }
 
@@ -732,6 +732,7 @@ pub(crate) mod tests {
         let first = p.message_actions(&cx, &Message::default());
         let second = p.message_actions(&cx, &Message::default());
         assert_eq!((first[0].id, first[0].label.as_str(), first[0].danger), ("copy", "Copy", false));
+        assert_eq!(first[0].hover_bar, None);
         assert!(std::ptr::eq(first[0].id, second[0].id));
 
         let ids: Vec<_> = (0..=MAX_ACTION_IDS).map(|i| json!({ "id": i.to_string(), "label": "l" })).collect();
